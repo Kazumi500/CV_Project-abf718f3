@@ -1,32 +1,18 @@
 import { useState } from "react";
 
-function Experience() {
-  const [mode, setMode] = useState("edit");
-  const [stored, setStored] = useState({
-    company: "",
-    position: "",
-    responsibilities: "",
-    dateFrom: "",
-    dateTo: "",
-  });
-  const [form, setForm] = useState({
-    company: "",
-    position: "",
-    responsibilities: "",
-    dateFrom: "",
-    dateTo: "",
-  });
+function Experience({ state, setState }) {
+  const { mode, data } = state;
+  const [form, setForm] = useState(data);
 
   const update = (name, value) => setForm({ ...form, [name]: value });
 
   const handleSubmit = () => {
-    setStored({ ...form });
-    setMode("view");
+    setState({ mode: "view", data: { ...form } });
   };
 
   const handleEdit = () => {
-    setForm({ ...stored });
-    setMode("edit");
+    setForm({ ...data });
+    setState({ mode: "edit", data: { ...data } });
   };
 
   if (mode === "view") {
@@ -34,17 +20,17 @@ function Experience() {
       <section>
         <h2>Experience</h2>
         <p>
-          <strong>Company:</strong> {stored.company}
+          <strong>Company:</strong> {data.company}
         </p>
         <p>
-          <strong>Position:</strong> {stored.position}
+          <strong>Position:</strong> {data.position}
         </p>
         <p>
-          <strong>Responsibilities:</strong> {stored.responsibilities}
+          <strong>Responsibilities:</strong> {data.responsibilities}
         </p>
         <p>
-          <strong>From:</strong> {stored.dateFrom} <strong>To:</strong>{" "}
-          {stored.dateTo}
+          <strong>From:</strong> {data.dateFrom} <strong>To:</strong>{" "}
+          {data.dateTo}
         </p>
         <button onClick={handleEdit}>Edit</button>
       </section>

@@ -1,20 +1,18 @@
 import { useState } from "react";
 
-function Education() {
-  const [mode, setMode] = useState("edit");
-  const [stored, setStored] = useState({ school: "", title: "", date: "" });
-  const [form, setForm] = useState({ school: "", title: "", date: "" });
+function Education({ state, setState }) {
+  const { mode, data } = state;
+  const [form, setForm] = useState(data);
 
   const update = (name, value) => setForm({ ...form, [name]: value });
 
   const handleSubmit = () => {
-    setStored({ ...form });
-    setMode("view");
+    setState({ mode: "view", data: { ...form } });
   };
 
   const handleEdit = () => {
-    setForm({ ...stored });
-    setMode("edit");
+    setForm({ ...data });
+    setState({ mode: "edit", data: { ...data } });
   };
 
   if (mode === "view") {
@@ -22,13 +20,13 @@ function Education() {
       <section>
         <h2>Education</h2>
         <p>
-          <strong>School:</strong> {stored.school}
+          <strong>School:</strong> {data.school}
         </p>
         <p>
-          <strong>Title:</strong> {stored.title}
+          <strong>Title:</strong> {data.title}
         </p>
         <p>
-          <strong>Date:</strong> {stored.date}
+          <strong>Date:</strong> {data.date}
         </p>
         <button onClick={handleEdit}>Edit</button>
       </section>

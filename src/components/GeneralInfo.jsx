@@ -1,18 +1,19 @@
-import { useState } from "react";
-
 function GeneralInfo({ state, setState }) {
   const { mode, data } = state;
-  const [form, setForm] = useState(data);
 
-  const update = (name, value) => setForm({ ...form, [name]: value });
+  const update = (name, value) => {
+    setState((prev) => ({
+      mode: "edit",
+      data: { ...prev.data, [name]: value },
+    }));
+  };
 
   const handleSubmit = () => {
-    setState({ mode: "view", data: { ...form } });
+    setState((prev) => ({ ...prev, mode: "view" }));
   };
 
   const handleEdit = () => {
-    setForm({ ...data });
-    setState({ mode: "edit", data: { ...data } });
+    setState((prev) => ({ ...prev, mode: "edit" }));
   };
 
   if (mode === "view") {
@@ -39,21 +40,21 @@ function GeneralInfo({ state, setState }) {
       <input
         name="name"
         placeholder="Name"
-        value={form.name}
+        value={data.name}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="email"
         type="email"
         placeholder="Email"
-        value={form.email}
+        value={data.email}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="phone"
         type="tel"
         placeholder="Phone"
-        value={form.phone}
+        value={data.phone}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <button onClick={handleSubmit}>Submit</button>

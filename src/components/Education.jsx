@@ -1,18 +1,19 @@
-import { useState } from "react";
-
 function Education({ state, setState }) {
   const { mode, data } = state;
-  const [form, setForm] = useState(data);
 
-  const update = (name, value) => setForm({ ...form, [name]: value });
+  const update = (name, value) => {
+    setState((prev) => ({
+      mode: "edit",
+      data: { ...prev.data, [name]: value },
+    }));
+  };
 
   const handleSubmit = () => {
-    setState({ mode: "view", data: { ...form } });
+    setState((prev) => ({ ...prev, mode: "view" }));
   };
 
   const handleEdit = () => {
-    setForm({ ...data });
-    setState({ mode: "edit", data: { ...data } });
+    setState((prev) => ({ ...prev, mode: "edit" }));
   };
 
   if (mode === "view") {
@@ -39,19 +40,19 @@ function Education({ state, setState }) {
       <input
         name="school"
         placeholder="School name"
-        value={form.school}
+        value={data.school}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="title"
         placeholder="Title of study"
-        value={form.title}
+        value={data.title}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="date"
         type="month"
-        value={form.date}
+        value={data.date}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <button onClick={handleSubmit}>Submit</button>

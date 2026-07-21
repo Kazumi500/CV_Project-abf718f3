@@ -1,18 +1,19 @@
-import { useState } from "react";
-
 function Experience({ state, setState }) {
   const { mode, data } = state;
-  const [form, setForm] = useState(data);
 
-  const update = (name, value) => setForm({ ...form, [name]: value });
+  const update = (name, value) => {
+    setState((prev) => ({
+      mode: "edit",
+      data: { ...prev.data, [name]: value },
+    }));
+  };
 
   const handleSubmit = () => {
-    setState({ mode: "view", data: { ...form } });
+    setState((prev) => ({ ...prev, mode: "view" }));
   };
 
   const handleEdit = () => {
-    setForm({ ...data });
-    setState({ mode: "edit", data: { ...data } });
+    setState((prev) => ({ ...prev, mode: "edit" }));
   };
 
   if (mode === "view") {
@@ -43,31 +44,31 @@ function Experience({ state, setState }) {
       <input
         name="company"
         placeholder="Company name"
-        value={form.company}
+        value={data.company}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="position"
         placeholder="Position title"
-        value={form.position}
+        value={data.position}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <textarea
         name="responsibilities"
         placeholder="Main responsibilities"
-        value={form.responsibilities}
+        value={data.responsibilities}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="dateFrom"
         type="month"
-        value={form.dateFrom}
+        value={data.dateFrom}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <input
         name="dateTo"
         type="month"
-        value={form.dateTo}
+        value={data.dateTo}
         onChange={(e) => update(e.target.name, e.target.value)}
       />
       <button onClick={handleSubmit}>Submit</button>

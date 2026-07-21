@@ -1,6 +1,7 @@
 import Experience from "./components/Experience";
 import GeneralInfo from "./components/GeneralInfo";
 import Education from "./components/Education";
+import { useState } from "react";
 
 function App() {
   const [general, setGeneral] = useState({

@@ -58,3 +58,39 @@ button {
 button:hover {
   background: #1d4ed8;
 }
+
+@media print {
+  button,
+  input,
+  textarea,
+  section {
+    display: none !important;
+  }
+
+  #cv-preview {
+    display: block !important;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+#cv-preview {
+  display: none;
+  background: white;
+  padding: 2rem;
+  max-width: 700px;
+  margin: 2rem auto;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#cv-preview h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+#cv-preview hr {
+  margin: 1rem 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}

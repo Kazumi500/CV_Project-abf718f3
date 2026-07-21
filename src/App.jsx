@@ -1,6 +1,7 @@
 import Experience from "./components/Experience";
 import GeneralInfo from "./components/GeneralInfo";
 import Education from "./components/Education";
+import CVPreview from "./components/CVPreview";
 import { useState } from "react";
 import "./App.css";
 
@@ -36,6 +37,8 @@ function App() {
     setExperience((prev) => ({ ...prev, mode: "edit" }));
   };
 
+  const handlePrint = () => window.print();
+
   return (
     <>
       <GeneralInfo state={general} setState={setGeneral} />
@@ -43,6 +46,13 @@ function App() {
       <Education state={education} setState={setEducation} />
       <button onClick={submitAll}>Submit All</button>
       <button onClick={editAll}>Edit All</button>
+
+      <CVPreview
+        general={general}
+        education={education}
+        experience={experience}
+      />
+      <button onClick={handlePrint}>Print / PDF</button>
     </>
   );
 }

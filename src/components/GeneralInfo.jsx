@@ -1,26 +1,18 @@
 import { useState } from "react";
 
-function GeneralInfo() {
-  const [mode, setMode] = useState("edit");
-  const [stored, setStored] = useState({ name: "", email: "", phone: "" });
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-  });
+function GeneralInfo({ state, setState }) {
+  const { mode, data } = state;
+  const [form, setForm] = useState(data);
 
-  const update = (name, value) => {
-    setForm({ ...form, [name]: value });
-  };
+  const update = (name, value) => setForm({ ...form, [name]: value });
 
   const handleSubmit = () => {
-    setStored({ ...form });
-    setMode("view");
+    setState({ mode: "view", data: { ...form } });
   };
 
   const handleEdit = () => {
-    setForm({ ...stored });
-    setMode("edit");
+    setForm({ ...data });
+    setState({ mode: "edit", data: { ...data } });
   };
 
   if (mode === "view") {
@@ -28,13 +20,13 @@ function GeneralInfo() {
       <section>
         <h2>General Information</h2>
         <p>
-          <strong>Name:</strong> {stored.name}
+          <strong>Name:</strong> {data.name}
         </p>
         <p>
-          <strong>Email:</strong> {stored.email}
+          <strong>Email:</strong> {data.email}
         </p>
         <p>
-          <strong>Phone:</strong> {stored.phone}
+          <strong>Phone:</strong> {data.phone}
         </p>
         <button onClick={handleEdit}>Edit</button>
       </section>
@@ -68,4 +60,5 @@ function GeneralInfo() {
     </section>
   );
 }
+
 export default GeneralInfo;

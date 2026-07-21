@@ -68,4 +68,4 @@ function GeneralInfo() {
     </section>
   );
 }
-export { GeneralInfo };
+export default GeneralInfo;
